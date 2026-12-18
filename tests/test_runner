@@ -1,0 +1,28 @@
+// This file serves as a test runner for the project. It contains functions to run all tests.
+#include <stdio.h>
+#include <stdlib.h>
+#include "test/parser_test.h"
+#include "test/interpreter_test.h"
+
+int main(int argc, char *argv[]) {
+    int failedTests = 0;
+    int result;
+
+    result = run_parser_tests();
+    if (result != 0) {
+        failedTests += result;
+    }
+
+    result = run_interpreter_tests();
+    if (result != 0) {
+        failedTests += result;
+    }
+
+    if (failedTests == 0) {
+        printf("All tests passed!\n");
+    } else {
+        printf("%d tests failed.\n", failedTests);
+    }
+
+    return failedTests;
+}
